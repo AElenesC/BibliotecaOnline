@@ -1,12 +1,10 @@
 import { useState } from 'react';
 
 export default function ExtendRentalForm({ rental, book, onExtend }) {
-  // Calculamos la fecha mínima permitida (un día después de la fecha de fin actual)
   const currentEndDate = new Date(rental.endDate);
   const minDate = new Date(currentEndDate);
   minDate.setDate(minDate.getDate() + 1);
   
-  // Formateamos la fecha a YYYY-MM-DD para el input type="date"
   const minDateString = minDate.toISOString().split('T')[0];
 
   const [newDate, setNewDate] = useState(minDateString);

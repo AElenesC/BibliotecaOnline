@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { allBooks } from '../data/mocks';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import ExtendRentalForm from '../components/ExtendRentalForm';
-import Modal from '../components/Modal'; // Importamos el Modal
+import Modal from '../components/Modal';
 
 export default function ExtenderPlazoPage() {
   const { id } = useParams();
@@ -23,8 +23,8 @@ export default function ExtenderPlazoPage() {
   }, [id, rentals]);
 
   const handleExtendSubmit = (rentalId, newDate) => {
-    setPendingDate(newDate); // Guardamos la fecha temporalmente
-    setIsModalOpen(true);    // Abrimos el modal
+    setPendingDate(newDate);
+    setIsModalOpen(true); 
   };
 
   const confirmExtend = () => {

@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 
 export default function RentalCard({ rental, book }) {
-  // Formatear fechas para mostrarlas mejor
   const startDate = new Date(rental.startDate).toLocaleDateString();
   const endDate = new Date(rental.endDate).toLocaleDateString();
 

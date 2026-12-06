@@ -3,8 +3,7 @@ import { books } from '../data/mocks';
 import BookCard from '../components/BookCard';
 
 export default function HomePage() {
-  // Tomamos solo los primeros 4 libros para mostrarlos como destacados
-  const featuredBooks = books.slice(0, 4);
+  const featuredBooks = books.slice(0, 5);
 
   return (
     <div className="home">

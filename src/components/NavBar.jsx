@@ -4,12 +4,10 @@ export default function NavBar() {
   return (
     <nav className="navbar">
       <div className="navbar__container">
-        {/* Logo */}
         <Link to="/" className="navbar__logo">
           📚 Biblioteca Online
         </Link>
 
-        {/* Enlaces */}
         <ul className="navbar__links">
           <li>
             <NavLink 

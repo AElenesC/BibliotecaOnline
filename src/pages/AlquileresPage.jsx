@@ -4,7 +4,6 @@ import RentalCard from '../components/RentalCard';
 import { Link } from 'react-router-dom';
 
 export default function AlquileresPage() {
-  // Leemos los alquileres guardados
   const [rentals] = useLocalStorage('rentals', []);
 
   return (

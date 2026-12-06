@@ -12,7 +12,6 @@ export function useLocalStorage(key, initialValue) {
     }
   });
 
-  // Cada vez que el estado cambie, lo guardamos en localStorage
   useEffect(() => {
     try {
       window.localStorage.setItem(key, JSON.stringify(value));
