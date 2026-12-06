@@ -6,7 +6,6 @@ import BookList from '../components/BookList';
 export default function CatalogoPage() {
   const [searchTerm, setSearchTerm] = useState('');
 
-  // Lógica de búsqueda
   const filteredBooks = allBooks.filter((book) => {
     const term = searchTerm.toLowerCase();
     return (

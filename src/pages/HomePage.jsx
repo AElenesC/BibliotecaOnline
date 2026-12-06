@@ -8,7 +8,6 @@ export default function HomePage() {
 
   return (
     <div className="home">
-      {/* Sección Hero */}
       <section className="home__hero">
         <h1 className="home__title">Bienvenido a la Biblioteca Online</h1>
         <p className="home__subtitle">
@@ -19,7 +18,6 @@ export default function HomePage() {
         </Link>
       </section>
 
-      {/* Sección de Destacados */}
       <section className="home__featured">
         <h2 className="home__section-title">Libros Destacados</h2>
         <div className="book-list">
