@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { allBooks } from '../data/mocks';
+import { useLocalStorage } from '../hooks/useLocalStorage';
 import SearchBar from '../components/SearchBar';
 import BookList from '../components/BookList';
 
 export default function CatalogoPage() {
   const [searchTerm, setSearchTerm] = useState('');
+  
+  const [rentals] = useLocalStorage('rentals', []);
 
   const filteredBooks = allBooks.filter((book) => {
     const term = searchTerm.toLowerCase();
@@ -19,7 +22,7 @@ export default function CatalogoPage() {
     <div>
       <h1>Catálogo de Libros</h1>
       <SearchBar onSearch={setSearchTerm} />
-      <BookList books={filteredBooks} />
+      <BookList books={filteredBooks} rentals={rentals} />
     </div>
   );
 }

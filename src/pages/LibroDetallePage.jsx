@@ -26,7 +26,12 @@ export default function LibroDetallePage() {
     return () => clearTimeout(timer);
   }, [id]);
 
+  const isAlreadyRented = rentals.some(
+    (rental) => Number(rental.bookId) === Number(id)
+  );
+
   const handleRentClick = (selectedBook) => {
+    if (isAlreadyRented) return; // Protección extra
     setBookToRent(selectedBook);
     setIsModalOpen(true);
   };
@@ -51,7 +56,11 @@ export default function LibroDetallePage() {
 
   return (
     <>
-      <BookDetail book={book} onRent={handleRentClick} />
+      <BookDetail 
+        book={book} 
+        onRent={handleRentClick} 
+        isAlreadyRented={isAlreadyRented} 
+      />
       
       <Modal
         isOpen={isModalOpen}

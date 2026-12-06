@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-export default function BookDetail({ book, onRent }) {
+export default function BookDetail({ book, onRent, isAlreadyRented }) {
   return (
     <div className="book-detail">
       <div className="book-detail__image-container">
@@ -21,15 +21,20 @@ export default function BookDetail({ book, onRent }) {
         <p className="book-detail__synopsis">{book.synopsis}</p>
 
         <div className="book-detail__actions">
-          {book.available ? (
+          {isAlreadyRented ? (
+            <button className="button button--warning" disabled>
+              Ya tienes este libro alquilado
+            </button>
+          ) : book.available ? (
             <button className="button button--primary" onClick={() => onRent(book)}>
               Alquilar Libro
             </button>
           ) : (
             <button className="button button--disabled" disabled>
-              No disponible
+              No disponible (Sin stock)
             </button>
           )}
+          
           <Link to="/catalogo" className="button button--secondary">
             Volver al catálogo
           </Link>

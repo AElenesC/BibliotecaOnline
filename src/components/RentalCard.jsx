@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-export default function RentalCard({ rental, book }) {
+export default function RentalCard({ rental, book, onReturn }) {
   const startDate = new Date(rental.startDate).toLocaleDateString();
   const endDate = new Date(rental.endDate).toLocaleDateString();
 
@@ -13,9 +13,18 @@ export default function RentalCard({ rental, book }) {
           <strong>Inicio:</strong> {startDate} <br />
           <strong>Vence:</strong> {endDate}
         </p>
-        <Link to={`/alquileres/${rental.id}/extender`} className="button button--primary">
-          Extender Plazo
-        </Link>
+        
+        <div className="rental-card__actions">
+          <Link to={`/alquileres/${rental.id}/extender`} className="button button--primary">
+            Extender
+          </Link>
+          <button 
+            className="button button--danger" 
+            onClick={() => onReturn(rental.id)}
+          >
+            Regresar Libro
+          </button>
+        </div>
       </div>
     </div>
   );
