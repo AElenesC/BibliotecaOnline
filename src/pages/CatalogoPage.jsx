@@ -14,7 +14,10 @@ export default function CatalogoPage() {
     return (
       book.title.toLowerCase().includes(term) ||
       book.author.toLowerCase().includes(term) ||
-      book.category.toLowerCase().includes(term)
+      book.category.toLowerCase().includes(term) ||
+      book.isbn10.toLowerCase().includes(term) ||
+      book.isbn13.toLowerCase().includes(term) ||
+      book.language.toLowerCase().includes(term)
     );
   });
 

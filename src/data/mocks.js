@@ -226,7 +226,7 @@ export const books = [
   }
 ];
 
-// --- Generador automático de libros para completar los 100 ---
+// --- Generador automático de libros (Fijo / Determinista) ---
 
 const categorias = ["Ciencia ficción", "Misterio", "Romance", "Terror", "Fantasía", "Histórico", "Aventura", "Poesía", "Ensayo", "Biografía"];
 const autores = ["Autor Desconocido", "J.R.R. Tolkien", "Agatha Christie", "Stephen King", "Isaac Asimov", "Jane Austen", "Julio Verne", "Mary Shelley", "Edgar Allan Poe", "H.P. Lovecraft"];
@@ -234,19 +234,21 @@ const idiomas = ["Español", "Inglés", "Francés", "Alemán", "Italiano", "Port
 
 // Generamos 85 libros extra para llegar a 100
 const generatedBooks = Array.from({ length: 85 }, (_, index) => {
-  const id = index + 16; // Empezamos en el ID 16 (ya que tenemos del 1 al 15)
-  const randomCategory = categorias[Math.floor(Math.random() * categorias.length)];
-  const randomAuthor = autores[Math.floor(Math.random() * autores.length)];
-  const randomLanguage = idiomas[Math.floor(Math.random() * idiomas.length)];
+  const id = index + 16;
   
-  // Usamos una imagen genérica de portada o la de OpenLibrary
-  const coverId = Math.floor(Math.random() * 10000);
+  // Usamos el módulo (%) para que sea fijo y predecible
+  const randomCategory = categorias[index % categorias.length];
+  const randomAuthor = autores[index % autores.length];
+  const randomLanguage = idiomas[index % idiomas.length];
+  
+  // La portada usa el ID del libro para que sea siempre la misma imagen
+  const coverId = 10000 + index; 
   
   return {
     id: id,
     title: `Libro de ${randomCategory} Vol. ${index + 1}`,
     author: randomAuthor,
-    year: Math.floor(Math.random() * 100) + 1920, // Entre 1920 y 2020
+    year: 1920 + (index % 100), // Años fijos del 1920 al 2019
     isbn10: `000000000${id}`,
     isbn13: `978-00000000${id}`,
     category: randomCategory,
@@ -254,13 +256,13 @@ const generatedBooks = Array.from({ length: 85 }, (_, index) => {
     cover: `https://covers.openlibrary.org/b/id/${coverId}-L.jpg`,
     synopsis: `Esta es la sinopsis del libro "${randomCategory} Vol. ${index + 1}", escrito por ${randomAuthor}. Una obra fascinante que no te puedes perder.`,
     reviews: ["Una lectura muy entretenida.", "Recomendado."],
-    available: Math.random() > 0.2, // El 80% estará disponible
-    stock: Math.floor(Math.random() * 5) + 1
+    available: index % 5 !== 0, // El 20% (los múltiplos de 5) no estará disponible
+    stock: (index % 5) + 1
   };
 });
 
 // Exportamos la unión de los 15 libros manuales + los 85 generados
 export const allBooks = [...books, ...generatedBooks];
 
-// Alquileres iniciales (vacío, pero dejamos la estructura)
+// Alquileres iniciales
 export const initialRentals = [];
