@@ -58,13 +58,11 @@ body {
   color: #1e3a8a;
 }
 
-/* Modificador para la ruta activa */
 .navbar__link--active {
   color: #1e3a8a;
   border-bottom: 2px solid #1e3a8a;
 }
 
-/* --- BookList --- */
 .book-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -79,7 +77,6 @@ body {
   margin-top: 2rem;
 }
 
-/* --- BookCard --- */
 .book-card {
   background: white;
   border-radius: 8px;
@@ -135,7 +132,6 @@ body {
   background: #0056b3;
 }
 
-/* --- SearchBar --- */
 .search-bar {
   margin: 1rem 0 2rem 0;
 }
@@ -155,7 +151,6 @@ body {
   box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
 }
 
-/* --- BookDetail --- */
 .book-detail {
   display: flex;
   gap: 2rem;
@@ -215,7 +210,6 @@ body {
   padding-bottom: 0.5rem;
 }
 
-/* --- Botones Reutilizables (BEM) --- */
 .button {
   padding: 0.75rem 1.5rem;
   border: none;
@@ -248,7 +242,6 @@ body {
   cursor: not-allowed;
 }
 
-/* --- Loader --- */
 .loader {
   text-align: center;
   font-size: 1.2rem;
@@ -256,7 +249,6 @@ body {
   color: #666;
 }
 
-/* --- RentalList & RentalCard --- */
 .rental-list {
   display: flex;
   flex-direction: column;
@@ -297,7 +289,6 @@ body {
   margin-bottom: 1rem;
 }
 
-/* --- Empty State --- */
 .empty-state {
   text-align: center;
   margin-top: 3rem;
@@ -307,7 +298,6 @@ body {
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
-/* --- Extend Form --- */
 .extend-form {
   max-width: 600px;
   margin: 0 auto;
@@ -361,7 +351,6 @@ body {
   text-align: right;
 }
 
-/* --- Home Page --- */
 .home {
   display: flex;
   flex-direction: column;
@@ -400,7 +389,6 @@ body {
   margin-bottom: 1.5rem;
 }
 
-/* --- Botón Modificador --- */
 .button--large {
   font-size: 1.1rem;
   padding: 1rem 2rem;
@@ -414,14 +402,13 @@ body {
   box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
-/* --- Modal --- */
 .modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.5); /* Fondo oscuro semitransparente */
+  background-color: rgba(0, 0, 0, 0.5); 
   display: flex;
   justify-content: center;
   align-items: center;
@@ -471,7 +458,7 @@ body {
 }
 
 .button--warning {
-  background-color: #f59e0b; /* Color ámbar */
+  background-color: #f59e0b; 
   color: white;
 }
 
@@ -480,14 +467,14 @@ body {
 }
 
 .book-card {
-  position: relative; /* Necesario para posicionar el badge */
+  position: relative; 
 }
 
 .book-card__badge {
   position: absolute;
   top: 10px;
   right: -5px;
-  background-color: #ef4444; /* Rojo llamativo */
+  background-color: #ef4444; 
   color: white;
   padding: 0.25rem 0.75rem;
   font-size: 0.8rem;
@@ -511,7 +498,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 60vh; /* Ocupa gran parte de la pantalla */
+  min-height: 60vh; 
   text-align: center;
   padding: 2rem;
 }
@@ -528,7 +515,7 @@ body {
 .not-found__code {
   font-size: 8rem;
   font-weight: 900;
-  color: #3b82f6; /* Azul de la app */
+  color: #3b82f6; 
   margin: 0;
   line-height: 1;
   text-shadow: 4px 4px 0px #e2e8f0;

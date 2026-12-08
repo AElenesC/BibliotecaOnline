@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 
 export function useLocalStorage(key, initialValue) {
-  // Inicializamos el estado leyendo de localStorage o usando el valor inicial
   const [value, setValue] = useState(() => {
     try {
       const item = window.localStorage.getItem(key);
